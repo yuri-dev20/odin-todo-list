@@ -1,9 +1,37 @@
-export function addProject(projectsList, projectTitle) {
-    const listItem = document.createElement("li");
-    listItem.classList.add("project");
+export function addProject(projectsList, form) {
+    const title = form.title.value;
+    const description = form.description.value;
+    const dueDate = form.dueDate.value;
+    const priority = form.priority.value;
 
-    const title = projectTitle;
-    listItem.textContent = title
+    const newProject = {
+        title,
+        description,
+        dueDate,
+        priority,
+        todos: [],
+    };
 
-    projectsList.appendChild(listItem);
+    // If theres a list get it if not returns a empty
+    const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+    projects.push(newProject);
+
+    localStorage.setItem("projects", JSON.stringify(projects));
+
+    loadProjectList(projectsList);
+}
+
+export function loadProjectList(projectList) {
+    const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+    projectList.innerHTML = "";
+
+    projects.forEach(project => {
+        const listItem = document.createElement("li");
+        listItem.classList.add("project");
+        listItem.textContent = project.title;
+
+        projectList.appendChild(listItem);
+    });
 }

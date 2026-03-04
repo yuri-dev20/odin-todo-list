@@ -114,7 +114,8 @@ input[type="radio"] {
     color: #fff;
     padding: 1rem;
     border-radius: 1rem;
-    overflow-wrap: break-word
+    overflow-wrap: break-word;
+    cursor: pointer;
 }
 
 .content {
@@ -132,14 +133,12 @@ input[type="radio"] {
     overflow-y: auto; 
     padding: 2rem;
     border-radius: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
 }
 
 .project-details {
     display: flex;
-    justify-content: space-around;
+    justify-content: center;
+    gap: 8rem;
 }
 
 .project-info {
@@ -151,16 +150,7 @@ input[type="radio"] {
 .project-characteristics {
     padding: 3.5rem;
     background-color: #00000093;
-    border-radius: 1rem
-}
-
-.priorities {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 1rem;
-    padding: 0;
-    margin-top: 2rem;
+    border-radius: 1rem;
 }
 
 #project-title, #project-desc{
@@ -176,6 +166,7 @@ input[type="radio"] {
     font-size: 16px;
     background-color: #202020;
     color: #fff;
+    margin-top: 2rem;
 }
 
 .form-btn {
@@ -188,4 +179,5 @@ input[type="radio"] {
     cursor: pointer;
     max-width: 10rem;
     align-self: center;
+    margin: 1rem 0;
 }

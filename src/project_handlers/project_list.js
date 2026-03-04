@@ -2,13 +2,11 @@ export function addProject(projectsList, form) {
     const title = form.title.value;
     const description = form.description.value;
     const dueDate = form.dueDate.value;
-    const priority = form.priority.value;
 
     const newProject = {
         title,
         description,
         dueDate,
-        priority,
         todos: [],
     };
 

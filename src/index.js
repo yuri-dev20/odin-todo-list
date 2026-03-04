@@ -1,7 +1,6 @@
 import "./styles.css";
-import { load_new_todo } from "./content_pages/new_todo_form.js";
-import { addProject } from "./project_handlers/project_list.js";
-import { loadProjectList } from "./project_handlers/project_list.js";
+import { load_new_todo } from "./content_pages/new_project_form.js";
+import { loadProjectList, addProject } from "./project_handlers/project_list.js";
 
 const newProjectBtn = document.querySelector(".new-project-btn");
 const content = document.querySelector(".content");

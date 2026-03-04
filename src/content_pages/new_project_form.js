@@ -22,29 +22,10 @@ export function load_new_todo() {
                     Due date
                     <input type="date" name="dueDate" id="due-date">
                 </label>
-
-                <h4>Priority</h4>
-
-                <div class="priorities">
-                    <label for="min">
-                        Min
-                        <input type="radio" name="priority" id="min" value="min">
-                    </label>
-
-                    <label for="medium">
-                        Medium
-                        <input type="radio" name="priority" id="medium" value="medium">
-                    </label>
-
-                    <label for="max">
-                        Max
-                        <input type="radio" name="priority" id="max" value="max">
-                    </label>
-                </div>
+                <button type="submit" class="form-btn">Create Project</button>
             </div>
         </div>
 
-        <button type="submit" class="form-btn">Create Project</button>
     `;
 
     return todo_form;

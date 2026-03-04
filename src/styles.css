@@ -9,7 +9,6 @@ label {
     flex-direction: column; 
     margin-bottom: 1rem;
     font-weight: bold;
-    text-align: left; /* melhor para forms */
 }
 
 input {
@@ -17,7 +16,6 @@ input {
     padding: 0.5rem;
     border-radius: 0.5rem;
     border: 1px solid #ccc;
-    text-align: left; /* padrão */
     outline: none;
     background-color: #202020;
     color: #fff;
@@ -138,19 +136,15 @@ input[type="radio"] {
 .project-details {
     display: flex;
     justify-content: center;
-    gap: 8rem;
 }
 
 .project-info {
-    padding: 3.5rem;
-    background-color: #00000093;
-    border-radius: 1rem
-}
-
-.project-characteristics {
-    padding: 3.5rem;
+    padding: 4rem 6rem;
     background-color: #00000093;
     border-radius: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 }
 
 #project-title, #project-desc{
@@ -159,14 +153,10 @@ input[type="radio"] {
     border: .18rem solid rgb(36, 60, 114);
 }
 
-#due-date {
-    padding: .8rem;
-    border: .18rem solid rgb(36, 60, 114);
-    border-radius: 5px;
-    font-size: 16px;
+#project-desc {
+    outline: none;
     background-color: #202020;
     color: #fff;
-    margin-top: 2rem;
 }
 
 .form-btn {
@@ -178,6 +168,5 @@ input[type="radio"] {
     border-radius: 1rem;
     cursor: pointer;
     max-width: 10rem;
-    align-self: center;
     margin: 1rem 0;
 }

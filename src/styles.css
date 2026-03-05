@@ -228,22 +228,41 @@ input[type="radio"] {
 }
 
 .todos-table {
-    margin: 5rem;
-    width: fit-content;
+    margin: 2rem auto;
+    width: 90%;
+    max-width: 800px;
+    border-collapse: collapse;
+    border-spacing: 0;
     border-radius: 1rem;
-    border-collapse: separate;
-    border-spacing: 1.2rem;
+    overflow: hidden;
+    display: block;
+}
+
+.todos-table thead {
+    background-color: #243b7234;
+    display: table;
+    width: 100%;
+    table-layout: fixed;
 }
 
 .todos-table th, .todos-table td {
     background-color: #243b7234;
-    text-align: left;
-    padding: 1rem;
+    padding: .5em;
+    text-align: center;
+    width: 16.66%;
+    box-sizing: border-box;
 }
 
 .todos-table td input[type="checkbox"] {
     display: block;
     margin: auto;
+}
+
+.todos-table tbody {
+    display: block;
+    max-height: 500px;
+    overflow-y: auto;
+    width: 100%;
 }
 
 .todos-table tbody tr:hover {
@@ -282,6 +301,23 @@ input[type="radio"] {
     background-color: #202020;
     color: #fff;
     font-size: 1rem;
+}
+
+.form-todo-btn, .cancel-btn {
+    padding: .8rem;
+    border: none;
+    font-weight: 700;
+    border-radius: 1rem;
+    color: #fff;
+}
+
+.form-todo-btn {
+    background-color: rgb(56, 198, 56);
+}
+
+.cancel-btn {
+    margin-top: 1.2rem;
+    background-color: rgb(213, 47, 47);
 }
 
 .hidden {

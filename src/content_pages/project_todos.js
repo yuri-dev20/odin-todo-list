@@ -16,9 +16,10 @@ export function load_todo_form_page() {
             <option value="medium">Medium</option>
             <option value="high">High</option>
         </select>
-
-        <button type="submit">Add Todo</button>
+        
+        <button type="submit" class="form-todo-btn">Add Todo</button>
         <button type="button" class="cancel-btn">Cancel</button>
+        
     `;
 
     return form;

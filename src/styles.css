@@ -215,6 +215,18 @@ input[type="radio"] {
     border: .18rem solid rgba(30, 30, 30, 0.102);
 }
 
+.delete-project-btn {
+    border-radius: 1rem;
+    padding: .7rem;
+    align-self: center;
+    width: 9rem;
+    margin: 1rem 0;
+    background: rgb(240, 60, 60);
+    color: #fff;
+    font-weight: bold;
+    border: .18rem solid rgba(218, 42, 42, 0.556);
+}
+
 .todos-table {
     margin: 5rem;
     width: fit-content;

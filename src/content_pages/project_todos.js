@@ -1,5 +1,6 @@
 import { parseISO, isBefore } from 'date-fns';
 import { add_todo_to_project, render_todo } from "./todo_handlers.js";
+import { load_project_list } from './project_list.js';
 
 export function load_todo_form_page() {
     const form = document.createElement("form");
@@ -43,6 +44,10 @@ export function load_todos_page(projectTitle) {
     addTodoBtn.classList.add("add-todo-btn");
     addTodoBtn.textContent = "Add new todo";
 
+    const deleteProjectBtn = document.createElement("button");
+    deleteProjectBtn.classList.add("delete-project-btn");
+    deleteProjectBtn.textContent = "Delele project";
+
     const table = document.createElement("table");
 
     table.classList.add("todos-table");
@@ -60,7 +65,7 @@ export function load_todos_page(projectTitle) {
         <tbody class="todos-body"></tbody>
     `;
 
-    projectSummary.append(title, description, addTodoBtn);
+    projectSummary.append(title, description, addTodoBtn, deleteProjectBtn);
     projectContainer.append(projectSummary, table);
 
     project.todos.forEach(todo => {
@@ -107,6 +112,22 @@ export function load_todos_page(projectTitle) {
                 table.classList.remove("hidden");
             });
         }
+    });
+
+    deleteProjectBtn.addEventListener("click", () => {    
+        if (!confirm("Do you really want to delete this project?")) return;
+
+        const projects = JSON.parse(localStorage.getItem("projects")) || [];    
+        const updatedProjects = projects.filter(p => p.title !== projectTitle);
+
+        localStorage.setItem("projects", JSON.stringify(updatedProjects));
+    
+        const projectList = document.querySelector(".projects");
+        const content = document.querySelector(".content");
+        content.innerHTML = "";
+
+    
+        load_project_list(projectList, content);
     });
 
     return projectContainer;

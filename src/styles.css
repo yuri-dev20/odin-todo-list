@@ -239,7 +239,11 @@ input[type="radio"] {
     background-color: #243b7234;
     text-align: left;
     padding: 1rem;
-    border-radius: 1rem;
+}
+
+.todos-table td input[type="checkbox"] {
+    display: block;
+    margin: auto;
 }
 
 .todos-table tbody tr:hover {
@@ -247,8 +251,12 @@ input[type="radio"] {
     cursor: pointer;
 }
 
-.todos-table tbody tr:nth-child(even) {
-    background-color: #222;
+.delete-btn {
+    border: none;
+    background: none;
+    color: #ff2b2b;
+    font-weight: bold;
+    cursor: pointer;
 }
 
 .todo-input-form {

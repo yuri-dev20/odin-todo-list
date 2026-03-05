@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format, isEqual } from 'date-fns';
 
 export function add_todo_to_project(projectTitle, text, description = "-", priority, dueDate) {
     const projects = JSON.parse(localStorage.getItem("projects")) || [];
@@ -24,6 +24,7 @@ export function add_todo_to_project(projectTitle, text, description = "-", prior
 
 export function render_todo(todo, tbody) {
     const tr = document.createElement("tr");
+
     tr.innerHTML = `
         <td>${todo.text}</td>
         <td>${todo.description}</td>
@@ -44,13 +45,32 @@ export function render_todo(todo, tbody) {
     const deleteBtn = tr.querySelector(".delete-btn");
     deleteBtn.addEventListener("click", () => {
         tr.remove();
+
         const projects = JSON.parse(localStorage.getItem("projects")) || [];
-        const project = projects.find(p => p.todos.includes(todo));
+        const project = projects.find(p => p.todos.some(t =>
+            t.text === todo.text &&
+            t.description === todo.description &&
+            t.priority === todo.priority &&
+            (
+                (!t.dueDate && !todo.dueDate) ||
+                (t.dueDate && todo.dueDate && isEqual(new Date(t.dueDate), new Date(todo.dueDate)))
+            )
+        ));
+
         if (project) {
-            project.todos = project.todos.filter(t => t !== todo);
+            project.todos = project.todos.filter(t =>
+                !(t.text === todo.text &&
+                t.description === todo.description &&
+                t.priority === todo.priority &&
+                (
+                    (!t.dueDate && !todo.dueDate) ||
+                    (t.dueDate && todo.dueDate && isEqual(new Date(t.dueDate), new Date(todo.dueDate)))
+                )
+            ));
+
             localStorage.setItem("projects", JSON.stringify(projects));
         }
     });
 
     tbody.appendChild(tr);
-}
+}   
